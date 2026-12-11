@@ -23,8 +23,11 @@ pub fn to_f32(x: &str) -> f32 {
 pub fn to_f64(x: &str) -> f64 {
     x.parse().unwrap()
 }
-
+pub fn pause(){
+    input();
+}
 pub fn print(x: &str) {
     print!("{}", x);
     io::stdout().flush().unwrap();
 }
+

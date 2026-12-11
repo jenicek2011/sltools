@@ -20,12 +20,15 @@ use sltools::{input, to_u32, print};
 
 fn main() {
     print("Enter first number: ");
-    let x = to_u32(input());
+    let x = input();
 
     print("Enter second number: ");
-    let y = to_u32(input());
+    let y = input();
 
-    print(&format!("Sum: {}", x + y));
+    let num1 = to_u32(&x);
+    let num2 = to_u32(&y);
+
+    print(&format!("Sum: {}", num1 + num2));
 }
 ```
 
@@ -49,9 +52,9 @@ Example:
 let name = input();
 ```
 
-### 2. `to_u32(x: String) -> u32`
+### 2. `to_u32(x: &str) -> u32`
 
-Converts a `String` into an unsigned 32-bit integer (`u32`).
+Converts a string slice into an unsigned 32-bit integer (`u32`).
 
 **Parameter:** `x: &str`
 
@@ -103,4 +106,3 @@ GitHub: https://github.com/jenicek2011/sltools
 ## License
 
 See the repository for licensing information.
-

@@ -9,6 +9,15 @@ pub fn input() -> String {
 pub fn to_u32(x: &str) -> u32 {
     x.parse().unwrap()
 }
+pub fn to_u64(x: &str) -> u64 {
+    x.parse().unwrap()
+}
+pub fn to_f32(x: &str) -> f32 {
+    x.parse().unwrap()
+}
+pub fn to_f64(x: &str) -> f64 {
+    x.parse().unwrap()
+}
 
 pub fn print(x: &str) {
     print!("{}", x);

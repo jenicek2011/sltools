@@ -1,6 +1,6 @@
 # sltools
 
-A small Rust utility library designed to simplify common operations such as reading user input, converting strings into numbers, and printing text.
+A lightweight Rust utility library designed to simplify common operations such as reading user input, converting strings into numbers, printing text, and pausing program execution.
 
 ## Installation
 
@@ -13,18 +13,20 @@ sltools = { git = "https://github.com/jenicek2011/sltools.git" }
 
 ## Usage
 
-Import the functions you want to use:
+Import the functions you need:
 
 ```rust
-use sltools::{input, to_u32, to_u64, to_f32, to_f64, print};
+use sltools::{input, to_i32, print, pause};
 
 fn main() {
     print("Enter a number: ");
 
-    let x = input();
-    let number = to_f64(&x);
+    let value = input();
+    let number = to_i32(&value);
 
     print(&format!("Your number is: {}\n", number));
+
+    pause();
 }
 ```
 
@@ -32,17 +34,15 @@ fn main() {
 
 ### 1. `input() -> String`
 
-Reads user input from the terminal.
+Reads a line from standard input and returns it as a `String`.
 
-**Returns:** `String`
-
-The function:
-- Creates a new empty `String`.
-- Reads a line from standard input.
+**How it works:**
+- Creates an empty `String`.
+- Reads a line from standard input using `io::stdin().read_line()`.
 - Removes leading and trailing whitespace using `.trim()`.
 - Returns the resulting string.
 
-Example:
+**Example:**
 
 ```rust
 let name = input();
@@ -56,7 +56,7 @@ Converts a string slice into an unsigned 32-bit integer (`u32`).
 
 **Returns:** `u32`
 
-Example:
+**Example:**
 
 ```rust
 let number = to_u32("123");
@@ -70,13 +70,41 @@ Converts a string slice into an unsigned 64-bit integer (`u64`).
 
 **Returns:** `u64`
 
-Example:
+**Example:**
 
 ```rust
 let number = to_u64("123456789");
 ```
 
-### 4. `to_f32(x: &str) -> f32`
+### 4. `to_i32(x: &str) -> i32`
+
+Converts a string slice into a signed 32-bit integer (`i32`). Supports negative numbers.
+
+**Parameter:** `x: &str`
+
+**Returns:** `i32`
+
+**Example:**
+
+```rust
+let number = to_i32("-123");
+```
+
+### 5. `to_i64(x: &str) -> i64`
+
+Converts a string slice into a signed 64-bit integer (`i64`). Supports negative numbers.
+
+**Parameter:** `x: &str`
+
+**Returns:** `i64`
+
+**Example:**
+
+```rust
+let number = to_i64("-123456789");
+```
+
+### 6. `to_f32(x: &str) -> f32`
 
 Converts a string slice into a 32-bit floating-point number (`f32`).
 
@@ -84,13 +112,13 @@ Converts a string slice into a 32-bit floating-point number (`f32`).
 
 **Returns:** `f32`
 
-Example:
+**Example:**
 
 ```rust
 let number = to_f32("3.14");
 ```
 
-### 5. `to_f64(x: &str) -> f64`
+### 7. `to_f64(x: &str) -> f64`
 
 Converts a string slice into a 64-bit floating-point number (`f64`).
 
@@ -98,30 +126,44 @@ Converts a string slice into a 64-bit floating-point number (`f64`).
 
 **Returns:** `f64`
 
-Example:
+**Example:**
 
 ```rust
 let number = to_f64("3.1415926535");
 ```
 
-### 6. `print(x: &str)`
+### 8. `pause()`
 
-Prints text to the terminal without automatically adding a newline.
+Waits for the user to enter a line of text before continuing program execution.
+
+Internally, it calls `input()` and discards the returned string.
+
+**Example:**
+
+```rust
+println!("Press Enter to continue...");
+pause();
+```
+
+### 9. `print(x: &str)`
+
+Prints text to standard output without automatically adding a newline.
 
 **Parameter:** `x: &str`
 
-The function:
-- Prints the supplied string.
+**How it works:**
+- Prints the supplied string using `print!()`.
 - Flushes standard output using `io::stdout().flush()`.
 
-Example:
+**Example:**
 
 ```rust
-print("Hello World!");
+print("Hello ");
+print("World!");
 print("\n");
 ```
 
-You can also use `format!()`:
+You can also use `format!()` to print formatted values:
 
 ```rust
 let number = 42;
@@ -132,8 +174,12 @@ print(&format!("Number: {}", number));
 
 - The conversion functions use `.parse().unwrap()`.
 - Invalid input causes the program to panic.
-- `u32` and `u64` are unsigned integers, so they cannot represent negative numbers.
-- `f32` and `f64` support floating-point numbers.
+- `u32` and `u64` are unsigned integer types and cannot represent negative numbers.
+- `i32` and `i64` are signed integer types and support negative numbers.
+- `f32` and `f64` are floating-point types.
+- `f64` provides greater precision than `f32`.
+- `input()` and `pause()` read from standard input.
+- `print()` does not automatically append a newline.
 
 ## Requirements
 
@@ -142,7 +188,7 @@ print(&format!("Number: {}", number));
 
 ## Repository
 
-[GitHub: jenicek2011/sltools](https://github.com/jenicek2011/sltools)
+[GitHub – jenicek2011/sltools](https://github.com/jenicek2011/sltools)
 
 ## License
 

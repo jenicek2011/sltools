@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-sltools = { git = https://github.com/jenicek2011/sltools.git" }
+sltools = { git = "https://github.com/jenicek2011/sltools.git" }

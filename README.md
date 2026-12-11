@@ -1,6 +1,6 @@
 # sltools
 
-A small Rust utility library designed to simplify common operations such as reading user input, converting strings into integers and printing text.
+A small Rust utility library designed to simplify common operations such as reading user input, converting strings into numbers, and printing text.
 
 ## Installation
 
@@ -16,19 +16,15 @@ sltools = { git = "https://github.com/jenicek2011/sltools.git" }
 Import the functions you want to use:
 
 ```rust
-use sltools::{input, to_u32, print};
+use sltools::{input, to_u32, to_u64, to_f32, to_f64, print};
 
 fn main() {
-    print("Enter first number: ");
+    print("Enter a number: ");
+
     let x = input();
+    let number = to_f64(&x);
 
-    print("Enter second number: ");
-    let y = input();
-
-    let num1 = to_u32(&x);
-    let num2 = to_u32(&y);
-
-    print(&format!("Sum: {}", num1 + num2));
+    print(&format!("Your number is: {}\n", number));
 }
 ```
 
@@ -43,7 +39,7 @@ Reads user input from the terminal.
 The function:
 - Creates a new empty `String`.
 - Reads a line from standard input.
-- Removes trailing and leading whitespace using `.trim()`.
+- Removes leading and trailing whitespace using `.trim()`.
 - Returns the resulting string.
 
 Example:
@@ -60,17 +56,55 @@ Converts a string slice into an unsigned 32-bit integer (`u32`).
 
 **Returns:** `u32`
 
-Uses `.parse()` to convert the string into a number.
-
 Example:
 
 ```rust
 let number = to_u32("123");
 ```
 
-Note: The function panics if the input cannot be converted into a `u32`.
+### 3. `to_u64(x: &str) -> u64`
 
-### 3. `print(x: &str)`
+Converts a string slice into an unsigned 64-bit integer (`u64`).
+
+**Parameter:** `x: &str`
+
+**Returns:** `u64`
+
+Example:
+
+```rust
+let number = to_u64("123456789");
+```
+
+### 4. `to_f32(x: &str) -> f32`
+
+Converts a string slice into a 32-bit floating-point number (`f32`).
+
+**Parameter:** `x: &str`
+
+**Returns:** `f32`
+
+Example:
+
+```rust
+let number = to_f32("3.14");
+```
+
+### 5. `to_f64(x: &str) -> f64`
+
+Converts a string slice into a 64-bit floating-point number (`f64`).
+
+**Parameter:** `x: &str`
+
+**Returns:** `f64`
+
+Example:
+
+```rust
+let number = to_f64("3.1415926535");
+```
+
+### 6. `print(x: &str)`
 
 Prints text to the terminal without automatically adding a newline.
 
@@ -87,12 +121,19 @@ print("Hello World!");
 print("\n");
 ```
 
-You can also use `format!()` to print formatted values:
+You can also use `format!()`:
 
 ```rust
 let number = 42;
 print(&format!("Number: {}", number));
 ```
+
+## Important Notes
+
+- The conversion functions use `.parse().unwrap()`.
+- Invalid input causes the program to panic.
+- `u32` and `u64` are unsigned integers, so they cannot represent negative numbers.
+- `f32` and `f64` support floating-point numbers.
 
 ## Requirements
 
@@ -101,7 +142,7 @@ print(&format!("Number: {}", number));
 
 ## Repository
 
-GitHub: https://github.com/jenicek2011/sltools
+[GitHub: jenicek2011/sltools](https://github.com/jenicek2011/sltools)
 
 ## License
 

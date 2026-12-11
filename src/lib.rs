@@ -6,11 +6,11 @@ pub fn input() -> String {
     x.trim().to_string()
 }
 
-pub fn to_u32(x: String) -> u32 {
+pub fn to_u32(x: &str) -> u32 {
     x.parse().unwrap()
 }
 
 pub fn print(x: &str) {
-    print!({}, x);
+    print!("{}", x);
     io::stdout().flush().unwrap();
 }

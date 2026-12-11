@@ -5,11 +5,16 @@ pub fn input() -> String {
     io::stdin().read_line(&mut x).unwrap();
     x.trim().to_string()
 }
-
 pub fn to_u32(x: &str) -> u32 {
     x.parse().unwrap()
 }
 pub fn to_u64(x: &str) -> u64 {
+    x.parse().unwrap()
+}
+pub fn to_i32(x: &str) -> i32 {
+    x.parse().unwrap()
+}
+pub fn to_i64(x: &str) -> i64 {
     x.parse().unwrap()
 }
 pub fn to_f32(x: &str) -> f32 {

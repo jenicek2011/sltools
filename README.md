@@ -53,7 +53,7 @@ let name = input();
 
 Converts a `String` into an unsigned 32-bit integer (`u32`).
 
-**Parameter:** `x: String`
+**Parameter:** `x: &str`
 
 **Returns:** `u32`
 
@@ -62,7 +62,7 @@ Uses `.parse()` to convert the string into a number.
 Example:
 
 ```rust
-let number = to_u32("123".to_string());
+let number = to_u32("123");
 ```
 
 Note: The function panics if the input cannot be converted into a `u32`.

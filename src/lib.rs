@@ -1,4 +1,5 @@
 use std::io::{self, Write};
+use std::num::{ParseFloatError, ParseIntError};
 
 // PRINT
 
@@ -27,28 +28,36 @@ pub fn input_msg(msg: &str) -> String {
 
 // CONVERSIONS
 
-pub fn to_u32(x: impl AsRef<str>) -> Result<u32, std::num::ParseIntError> {
+pub fn to_u32(x: impl AsRef<str>) -> Result<u32, ParseIntError> {
     x.as_ref().parse::<u32>()
 }
 
-pub fn to_u64(x: impl AsRef<str>) -> Result<u64, std::num::ParseIntError> {
+pub fn to_u64(x: impl AsRef<str>) -> Result<u64, ParseIntError> {
     x.as_ref().parse::<u64>()
 }
 
-pub fn to_i32(x: impl AsRef<str>) -> Result<i32, std::num::ParseIntError> {
+pub fn to_i32(x: impl AsRef<str>) -> Result<i32, ParseIntError> {
     x.as_ref().parse::<i32>()
 }
 
-pub fn to_i64(x: impl AsRef<str>) -> Result<i64, std::num::ParseIntError> {
+pub fn to_i64(x: impl AsRef<str>) -> Result<i64, ParseIntError> {
     x.as_ref().parse::<i64>()
 }
 
-pub fn to_f32(x: impl AsRef<str>) -> Result<f32, std::num::ParseFloatError> {
+pub fn to_f32(x: impl AsRef<str>) -> Result<f32, ParseFloatError> {
     x.as_ref().parse::<f32>()
 }
 
-pub fn to_f64(x: impl AsRef<str>) -> Result<f64, std::num::ParseFloatError> {
+pub fn to_f64(x: impl AsRef<str>) -> Result<f64, ParseFloatError> {
     x.as_ref().parse::<f64>()
+}
+
+pub fn to_bool(x: impl AsRef<str>) -> Result<bool, ()> {
+    match x.as_ref().trim().to_lowercase().as_str() {
+        "true" | "t" | "yes" | "y" | "1" => Ok(true),
+        "false" | "f" | "no" | "n" | "0" => Ok(false),
+        _ => Err(()),
+    }
 }
 
 // INPUT U32
@@ -149,6 +158,23 @@ pub fn input_f64_msg(msg: &str) -> f64 {
         match to_f64(&x) {
             Ok(value) => return value,
             Err(_) => println!("Invalid number. Try again."),
+        }
+    }
+}
+
+// INPUT BOOL
+
+pub fn input_bool() -> bool {
+    input_bool_msg("")
+}
+
+pub fn input_bool_msg(msg: &str) -> bool {
+    loop {
+        let x = input_msg(msg);
+
+        match to_bool(&x) {
+            Ok(value) => return value,
+            Err(_) => println!("Invalid boolean (enter true or false). Try again."),
         }
     }
 }

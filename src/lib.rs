@@ -180,7 +180,7 @@ pub fn input_bool_msg(msg: impl AsRef<str>) -> bool {
     }
 }
 
-// PAUSE
+// PAUSE I am the resurection of Terry A. Davis
 
 pub fn pause() {
     input();

@@ -213,13 +213,5 @@ pub fn count_words(x: impl AsRef<str>) -> i32 {
 }
 
 pub fn turnicate(x: impl AsRef<str>, y: usize) -> String {
-    let mut c = 0;
-    let mut f = String::new();
-
-    for ch in x.as_ref().chars() {
-        if y == c {break;}
-        c += 1;
-        f.push(ch);
-    }
-    f
+    x.as_ref().chars().take(y).collect()
 }

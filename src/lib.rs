@@ -1,11 +1,12 @@
-use std::io::{self, Write};
 use std::num::{ParseFloatError, ParseIntError};
+use std::io;
 
 // PRINT
 
 pub fn print(x: &str) {
-    print!("{}", x);
-    io::stdout().flush().expect("Failed to flush output");
+    use std::io::Write;
+    let _ = io::stdout().write_all(x.as_bytes());
+    let _ = io::stdout().flush();
 }
 
 // INPUT
@@ -14,8 +15,8 @@ pub fn input() -> String {
     input_msg("")
 }
 
-pub fn input_msg(msg: &str) -> String {
-    print(msg);
+pub fn input_msg(msg: impl AsRef<str>) -> String {
+    print(msg.as_ref());
 
     let mut x = String::new();
 
@@ -66,9 +67,9 @@ pub fn input_u32() -> u32 {
     input_u32_msg("")
 }
 
-pub fn input_u32_msg(msg: &str) -> u32 {
+pub fn input_u32_msg(msg: impl AsRef<str>) -> u32 {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_u32(&x) {
             Ok(value) => return value,
@@ -83,9 +84,9 @@ pub fn input_u64() -> u64 {
     input_u64_msg("")
 }
 
-pub fn input_u64_msg(msg: &str) -> u64 {
+pub fn input_u64_msg(msg: impl AsRef<str>) -> u64 {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_u64(&x) {
             Ok(value) => return value,
@@ -100,9 +101,9 @@ pub fn input_i32() -> i32 {
     input_i32_msg("")
 }
 
-pub fn input_i32_msg(msg: &str) -> i32 {
+pub fn input_i32_msg(msg: impl AsRef<str>) -> i32 {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_i32(&x) {
             Ok(value) => return value,
@@ -117,9 +118,9 @@ pub fn input_i64() -> i64 {
     input_i64_msg("")
 }
 
-pub fn input_i64_msg(msg: &str) -> i64 {
+pub fn input_i64_msg(msg: impl AsRef<str>) -> i64 {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_i64(&x) {
             Ok(value) => return value,
@@ -134,9 +135,9 @@ pub fn input_f32() -> f32 {
     input_f32_msg("")
 }
 
-pub fn input_f32_msg(msg: &str) -> f32 {
+pub fn input_f32_msg(msg: impl AsRef<str>) -> f32 {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_f32(&x) {
             Ok(value) => return value,
@@ -151,9 +152,9 @@ pub fn input_f64() -> f64 {
     input_f64_msg("")
 }
 
-pub fn input_f64_msg(msg: &str) -> f64 {
+pub fn input_f64_msg(msg: impl AsRef<str>) -> f64 {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_f64(&x) {
             Ok(value) => return value,
@@ -168,9 +169,9 @@ pub fn input_bool() -> bool {
     input_bool_msg("")
 }
 
-pub fn input_bool_msg(msg: &str) -> bool {
+pub fn input_bool_msg(msg: impl AsRef<str>) -> bool {
     loop {
-        let x = input_msg(msg);
+        let x = input_msg(msg.as_ref());
 
         match to_bool(&x) {
             Ok(value) => return value,
@@ -185,7 +186,7 @@ pub fn pause() {
     input();
 }
 
-pub fn pause_msg(msg: &str) {
+pub fn pause_msg(msg: impl AsRef<str>) {
     input_msg(msg);
 }
 
@@ -193,4 +194,32 @@ pub fn pause_msg(msg: &str) {
 
 pub fn clear() {
     print("\x1B[2J\x1B[H");
+}
+
+// STRING UTILS
+
+pub fn capitalize(x: impl AsRef<str>) -> String {
+    let x = x.as_ref();
+    let mut chars = x.chars();
+
+    match chars.next() {
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
+}
+
+pub fn count_words(x: impl AsRef<str>) -> i32 {
+    x.as_ref().split_whitespace().count() as i32
+}
+
+pub fn turnicate(x: impl AsRef<str>, y: usize) -> String {
+    let mut c = 0;
+    let mut f = String::new();
+
+    for ch in x.as_ref().chars() {
+        if y == c {break;}
+        c += 1;
+        f.push(ch);
+    }
+    f
 }

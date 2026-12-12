@@ -1,6 +1,7 @@
+
 # sltools
 
-A lightweight, general-purpose Rust utility library for common tasks such as reading user input, converting values, validating input, printing text, and working with the terminal.
+A lightweight, general-purpose Rust utility library for common tasks such as reading user input, converting values, validating input, printing text, working with the terminal, and manipulating strings.
 
 The library currently has no external dependencies.
 
@@ -32,7 +33,7 @@ Both functions remove leading and trailing whitespace.
 
 ### Type conversion
 
-All conversion functions accept both `String` and `&str` through the `AsRef<str>` trait.
+All conversion functions accept values implementing `AsRef<str>`, such as `String` and `&str`.
 
 | Function | Description | Return type |
 |---|---|---|
@@ -51,19 +52,7 @@ All conversion functions accept both `String` and `&str` through the `AsRef<str>
 - True: `true`, `t`, `yes`, `y`, `1`
 - False: `false`, `f`, `no`, `n`, `0`
 
-Example:
-
-```rust
-use sltools::{to_bool, to_u32};
-
-fn main() {
-    let number = to_u32("123");
-    let boolean = to_bool("yes");
-
-    println!("{number:?}");
-    println!("{boolean:?}");
-}
-```
+Returns `Err(())` for unrecognized values.
 
 ### Validated numeric input
 
@@ -89,7 +78,7 @@ If parsing fails, the library prints an error message and asks again.
 | `input_bool()` | `bool` |
 | `input_bool_msg(msg)` | `bool` |
 
-These functions repeatedly ask for input until the user enters a recognized boolean value.
+These functions repeatedly ask for input until the user enters a recognized boolean value. They accept the same values as `to_bool()`.
 
 ### Pausing
 
@@ -104,28 +93,44 @@ These functions repeatedly ask for input until the user enters a recognized bool
 |---|---|---|
 | `clear()` | Clears the terminal screen and moves the cursor to the top-left corner. | `()` |
 
-Example:
+Uses ANSI escape sequences supported by most modern terminals.
+
+### String utilities
+
+All string utility functions accept values implementing `AsRef<str>`.
+
+| Function | Description | Return type |
+|---|---|---|
+| `capitalize(x)` | Converts the first character to uppercase and keeps the rest unchanged. | `String` |
+| `count_words(x)` | Counts whitespace-separated words. | `i32` |
+| `turnicate(x, y)` | Returns at most the first `y` Unicode characters. | `String` |
+
+Examples:
 
 ```rust
-use sltools::{clear, print};
+use sltools::{capitalize, count_words, turnicate};
 
 fn main() {
-    clear();
-    print("Terminal cleared!");
+    println!("{}", capitalize("hello world")); // Hello world
+    println!("{}", count_words("Hello   Rust")); // 2
+    println!("{}", turnicate("Hello world", 5)); // Hello
 }
 ```
 
-Uses ANSI escape sequences supported by most modern terminals.
+Note: `turnicate()` is the function's current name in the library. It counts Unicode scalar values, not bytes, so it can safely handle UTF-8 characters such as `ě` and `č`.
 
 ## Complete example
 
 ```rust
 use sltools::{
+    capitalize,
     clear,
+    count_words,
     input_bool_msg,
     input_msg,
     input_u32_msg,
     pause_msg,
+    turnicate,
 };
 
 fn main() {
@@ -136,9 +141,11 @@ fn main() {
     let confirmed = input_bool_msg("Are you ready? (yes/no): ");
 
     println!();
-    println!("Name: {name}");
+    println!("Name: {}", capitalize(&name));
     println!("Age: {age}");
     println!("Ready: {confirmed}");
+    println!("Your name has {} word(s).", count_words(&name));
+    println!("First 5 characters: {}", turnicate(&name, 5));
 
     pause_msg("Press Enter to exit...");
 }
@@ -167,7 +174,7 @@ let number = to_i32("abc").unwrap_or(0);
 
 ## Requirements
 
-- Rust
+- Rust (edition 2024)
 - Cargo
 
 No external dependencies are required.

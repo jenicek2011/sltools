@@ -192,5 +192,5 @@ pub fn pause_msg(msg: &str) {
 // CLEAR
 
 pub fn clear() {
-    print!("\x1B[2J\x1B[H");
+    print("\x1B[2J\x1B[H");
 }

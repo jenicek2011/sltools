@@ -30,7 +30,7 @@ Both functions remove surrounding whitespace.
 
 ### Number conversion
 
-All conversion functions accept a string (`&str`) and return a `Result`.
+All conversion functions accept both `String` and `&str` through the `AsRef<str>` trait. They return a `Result`, allowing invalid input to be handled.
 
 | Function | Description | Return type |
 |---|---|---|
@@ -40,6 +40,27 @@ All conversion functions accept a string (`&str`) and return a `Result`.
 | `to_i64(x)` | Converts to signed 64-bit integer | `Result<i64, ParseIntError>` |
 | `to_f32(x)` | Converts to 32-bit floating-point number | `Result<f32, ParseFloatError>` |
 | `to_f64(x)` | Converts to 64-bit floating-point number | `Result<f64, ParseFloatError>` |
+
+Both forms work:
+
+```rust
+use sltools::to_u32;
+
+fn main() {
+    let a = to_u32("123");
+
+    let text = String::from("456");
+    let b = to_u32(text);
+}
+```
+
+If you want to reuse the String afterwards, pass a reference:
+
+```rust
+let text = String::from("456");
+let number = to_u32(&text);
+println!("{text}");
+```
 
 ### Validated numeric input
 
@@ -91,9 +112,7 @@ fn main() {
 }
 ```
 
-## Number conversion
-
-Conversion functions return a `Result`, allowing you to handle invalid input.
+## Handling conversion errors
 
 ```rust
 use sltools::to_i32;

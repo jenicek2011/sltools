@@ -1,4 +1,3 @@
-
 use std::io::{self, Write};
 
 // PRINT
@@ -28,28 +27,28 @@ pub fn input_msg(msg: &str) -> String {
 
 // CONVERSIONS
 
-pub fn to_u32(x: &str) -> Result<u32, std::num::ParseIntError> {
-    x.parse::<u32>()
+pub fn to_u32(x: impl AsRef<str>) -> Result<u32, std::num::ParseIntError> {
+    x.as_ref().parse::<u32>()
 }
 
-pub fn to_u64(x: &str) -> Result<u64, std::num::ParseIntError> {
-    x.parse::<u64>()
+pub fn to_u64(x: impl AsRef<str>) -> Result<u64, std::num::ParseIntError> {
+    x.as_ref().parse::<u64>()
 }
 
-pub fn to_i32(x: &str) -> Result<i32, std::num::ParseIntError> {
-    x.parse::<i32>()
+pub fn to_i32(x: impl AsRef<str>) -> Result<i32, std::num::ParseIntError> {
+    x.as_ref().parse::<i32>()
 }
 
-pub fn to_i64(x: &str) -> Result<i64, std::num::ParseIntError> {
-    x.parse::<i64>()
+pub fn to_i64(x: impl AsRef<str>) -> Result<i64, std::num::ParseIntError> {
+    x.as_ref().parse::<i64>()
 }
 
-pub fn to_f32(x: &str) -> Result<f32, std::num::ParseFloatError> {
-    x.parse::<f32>()
+pub fn to_f32(x: impl AsRef<str>) -> Result<f32, std::num::ParseFloatError> {
+    x.as_ref().parse::<f32>()
 }
 
-pub fn to_f64(x: &str) -> Result<f64, std::num::ParseFloatError> {
-    x.parse::<f64>()
+pub fn to_f64(x: impl AsRef<str>) -> Result<f64, std::num::ParseFloatError> {
+    x.as_ref().parse::<f64>()
 }
 
 // INPUT U32

@@ -1,4 +1,3 @@
-
 # sltools
 
 A lightweight, general-purpose Rust utility library for common tasks such as reading user input, converting values, validating input, printing text, working with the terminal, and manipulating strings.
@@ -104,17 +103,39 @@ All string utility functions accept values implementing `AsRef<str>`.
 | `capitalize(x)` | Converts the first character to uppercase and keeps the rest unchanged. | `String` |
 | `count_words(x)` | Counts whitespace-separated words. | `i32` |
 | `turnicate(x, y)` | Returns at most the first `y` Unicode characters. | `String` |
+| `reverse_s(x)` | Reverses a string by Unicode characters. | `String` |
+| `rm_whitespace(x)` | Removes all whitespace characters. | `String` |
+| `is_palindrome(x, y)` | Checks whether a string is a palindrome using the selected mode. | `bool` |
 
-Examples:
+#### Reversing and whitespace
 
 ```rust
-use sltools::{capitalize, count_words, turnicate};
+use sltools::{reverse_s, rm_whitespace};
 
-fn main() {
-    println!("{}", capitalize("hello world")); // Hello world
-    println!("{}", count_words("Hello   Rust")); // 2
-    println!("{}", turnicate("Hello world", 5)); // Hello
-}
+let reversed = reverse_s("Hello"); // "olleH"
+let compact = rm_whitespace("Never odd or even"); // "Neveroddoreven"
+```
+
+#### Palindrome checking
+
+`is_palindrome(x, y)` uses a `u8` mode to control the comparison:
+
+| Mode | Behaviour |
+|---:|---|
+| `0` | Exact comparison; case and whitespace matter. |
+| `1` | Ignores letter case. |
+| `2` | Ignores whitespace. |
+| `3` | Ignores both letter case and whitespace. |
+
+Values outside `0..=3` print an error message and return `false`.
+
+```rust
+use sltools::is_palindrome;
+
+assert!(is_palindrome("Level", 1));
+assert!(is_palindrome("nurses run", 2));
+assert!(is_palindrome("Never odd or even", 3));
+assert!(!is_palindrome("Level", 0));
 ```
 
 Note: `turnicate()` is the function's current name in the library. It counts Unicode scalar values, not bytes, so it can safely handle UTF-8 characters such as `ě` and `č`.
@@ -129,7 +150,10 @@ use sltools::{
     input_bool_msg,
     input_msg,
     input_u32_msg,
+    is_palindrome,
     pause_msg,
+    reverse_s,
+    rm_whitespace,
     turnicate,
 };
 
@@ -146,6 +170,9 @@ fn main() {
     println!("Ready: {confirmed}");
     println!("Your name has {} word(s).", count_words(&name));
     println!("First 5 characters: {}", turnicate(&name, 5));
+    println!("Reversed: {}", reverse_s(&name));
+    println!("Without whitespace: {}", rm_whitespace(&name));
+    println!("Palindrome: {}", is_palindrome(&name, 3));
 
     pause_msg("Press Enter to exit...");
 }

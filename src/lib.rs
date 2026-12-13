@@ -1,5 +1,5 @@
-use std::num::{ParseFloatError, ParseIntError};
 use std::io;
+use std::num::{ParseFloatError, ParseIntError};
 
 // PRINT
 
@@ -20,9 +20,7 @@ pub fn input_msg(msg: impl AsRef<str>) -> String {
 
     let mut x = String::new();
 
-    io::stdin()
-        .read_line(&mut x)
-        .expect("Failed to read input");
+    io::stdin().read_line(&mut x).expect("Failed to read input");
 
     x.trim().to_string()
 }
@@ -180,7 +178,7 @@ pub fn input_bool_msg(msg: impl AsRef<str>) -> bool {
     }
 }
 
-// PAUSE I am the resurection of Terry A. Davis
+// PAUSE
 
 pub fn pause() {
     input();
@@ -196,7 +194,7 @@ pub fn clear() {
     print("\x1B[2J\x1B[H");
 }
 
-// STRING UTILS
+// STRING UTILITIES
 
 pub fn capitalize(x: impl AsRef<str>) -> String {
     let x = x.as_ref();
@@ -208,11 +206,11 @@ pub fn capitalize(x: impl AsRef<str>) -> String {
     }
 }
 
-pub fn count_words(x: impl AsRef<str>) -> i32 {
-    x.as_ref().split_whitespace().count() as i32
+pub fn count_words(x: impl AsRef<str>) -> usize {
+    x.as_ref().split_whitespace().count()
 }
 
-pub fn turnicate(x: impl AsRef<str>, y: usize) -> String {
+pub fn truncate(x: impl AsRef<str>, y: usize) -> String {
     x.as_ref().chars().take(y).collect()
 }
 
@@ -224,25 +222,32 @@ pub fn rm_whitespace(x: impl AsRef<str>) -> String {
     x.as_ref().chars().filter(|c| !c.is_whitespace()).collect()
 }
 
-pub fn is_palindrome(x: impl AsRef<str>,y: u8) -> bool {
+// PALINDROME
+
+pub fn is_palindrome(x: impl AsRef<str>, y: u8) -> bool {
     let x = x.as_ref();
+
     match y {
-    0 => x == reverse_s(x),
-    1 => {
-        let x = x.to_lowercase();
-        x == reverse_s(&x)
+        0 => x == reverse_s(x),
+
+        1 => {
+            let x = x.to_lowercase();
+            x == reverse_s(&x)
         }
-    2 => {
-        let x = rm_whitespace(x);
-        x == reverse_s(&x)
+
+        2 => {
+            let x = rm_whitespace(x);
+            x == reverse_s(&x)
         }
-    3 => {
-        let x = rm_whitespace(x.to_lowercase());
-        x == reverse_s(&x)
+
+        3 => {
+            let x = rm_whitespace(x.to_lowercase());
+            x == reverse_s(&x)
         }
-    _ => {
-        println!("Invalid mode. Choose 0-3.");
-        false
+
+        _ => {
+            println!("Invalid mode. Choose 0-3.");
+            false
         }
-    } 
+    }
 }

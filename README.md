@@ -10,7 +10,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-sltools = "0.2.0"
+sltools = "0.2.1"
 ```
 
 Or install directly from GitHub:

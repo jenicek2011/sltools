@@ -217,7 +217,7 @@ pub fn turnicate(x: impl AsRef<str>, y: usize) -> String {
 }
 
 pub fn reverse_s(x: impl AsRef<str>) -> String {
-    x.as_ref().chars().rev().collect();
+    x.as_ref().chars().rev().collect()
 }
 
 pub fn is_palindrome(x: impl AsRef<str>) -> bool {

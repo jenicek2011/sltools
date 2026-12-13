@@ -215,3 +215,12 @@ pub fn count_words(x: impl AsRef<str>) -> i32 {
 pub fn turnicate(x: impl AsRef<str>, y: usize) -> String {
     x.as_ref().chars().take(y).collect()
 }
+
+pub fn reverse_s(x: impl AsRef<str>) -> String {
+    x.as_ref().chars().rev().collect();
+}
+
+pub fn is_palindrome(x: impl AsRef<str>) -> bool {
+    let x = x.as_ref(); 
+    x == reverse_s(x)
+}

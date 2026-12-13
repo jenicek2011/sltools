@@ -1,6 +1,9 @@
+[dependencies]
+
 [package]
 name = "sltools"
 version = "0.2.0"
 edition = "2024"
-
-[dependencies]
+description = "A general-purpose Rust utility library."
+license = "MIT"
+repository = "https://github.com/jenicek2011/sltools"

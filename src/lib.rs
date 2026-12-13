@@ -220,7 +220,29 @@ pub fn reverse_s(x: impl AsRef<str>) -> String {
     x.as_ref().chars().rev().collect()
 }
 
-pub fn is_palindrome(x: impl AsRef<str>) -> bool {
-    let x = x.as_ref(); 
-    x == reverse_s(x)
+pub fn rm_whitespace(x: impl AsRef<str>) -> String {
+    x.as_ref().chars().filter(|c| !c.is_whitespace()).collect()
+}
+
+pub fn is_palindrome(x: impl AsRef<str>,y: u8) -> bool {
+    let x = x.as_ref();
+    match y {
+    0 => x == reverse_s(x),
+    1 => {
+        let x = x.to_lowercase();
+        x == reverse_s(&x)
+        }
+    2 => {
+        let x = rm_whitespace(x);
+        x == reverse_s(&x)
+        }
+    3 => {
+        let x = rm_whitespace(x.to_lowercase());
+        x == reverse_s(&x)
+        }
+    _ => {
+        println!("Invalid mode. Choose 0-3.");
+        false
+        }
+    } 
 }

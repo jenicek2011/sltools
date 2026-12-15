@@ -78,6 +78,22 @@ fn main() {
 }
 ```
 
+#### Flexible string inputs
+
+Conversion and string utility functions accept values implementing `AsRef<str>`. This means you can pass `&str`, `String`, or a reference to a `String`.
+
+```rust
+use sltools::{to_u32, capitalize};
+
+fn main() {
+    let number = String::from("123");
+    let name = String::from("hello");
+
+    println!("{}", to_u32(&number).unwrap());
+    println!("{}", capitalize(&name));
+}
+```
+
 `to_bool` accepts the following values:
 
 - True: `true`, `t`, `yes`, `y`, `1`
@@ -136,7 +152,7 @@ Example:
 use sltools::{capitalize, count_words, truncate, reverse_s, rm_whitespace};
 
 fn main() {
-    println!("{}", capitalize("hello"));       // Hello
+    println!("{}", capitalize("hello"));        // Hello
     println!("{}", count_words("Hello world")); // 2
     println!("{}", truncate("Hello world", 5)); // Hello
     println!("{}", reverse_s("hello"));         // olleh
@@ -163,8 +179,8 @@ use sltools::is_palindrome;
 fn main() {
     println!("{}", is_palindrome("level", 0));       // true
     println!("{}", is_palindrome("Level", 1));       // true
-    println!("{}", is_palindrome("nurses run", 2));  // false
-    println!("{}", is_palindrome("nurses run", 3));  // false
+    println!("{}", is_palindrome("nurses run", 2));  // true
+    println!("{}", is_palindrome("Nurses run", 3));  // true
 }
 ```
 

@@ -22,8 +22,6 @@ sltools = { git = "https://github.com/jenicek2011/sltools.git" }
 
 ## Usage
 
-Import the functions you need:
-
 ```rust
 use sltools::{input_msg, input_f64_msg, clear};
 
@@ -53,14 +51,20 @@ fn main() {
 
 ### Type conversions
 
-All conversion functions return a `Result`.
+All conversion functions accept `impl AsRef<str>`, supporting both `String` and `&str`.
 
 | Function | Return type |
 |---|---|
+| `to_u8(x)` | `Result<u8, ParseIntError>` |
+| `to_u16(x)` | `Result<u16, ParseIntError>` |
 | `to_u32(x)` | `Result<u32, ParseIntError>` |
 | `to_u64(x)` | `Result<u64, ParseIntError>` |
+| `to_u128(x)` | `Result<u128, ParseIntError>` |
+| `to_i8(x)` | `Result<i8, ParseIntError>` |
+| `to_i16(x)` | `Result<i16, ParseIntError>` |
 | `to_i32(x)` | `Result<i32, ParseIntError>` |
 | `to_i64(x)` | `Result<i64, ParseIntError>` |
+| `to_i128(x)` | `Result<i128, ParseIntError>` |
 | `to_f32(x)` | `Result<f32, ParseFloatError>` |
 | `to_f64(x)` | `Result<f64, ParseFloatError>` |
 | `to_bool(x)` | `Result<bool, ()>` |
@@ -71,56 +75,35 @@ Example:
 use sltools::to_u32;
 
 fn main() {
-    match to_u32("123") {
+    let number_text = String::from("123");
+
+    match to_u32(&number_text) {
         Ok(value) => println!("{value}"),
         Err(_) => println!("Invalid number"),
     }
 }
 ```
 
-#### Flexible string inputs
-
-Conversion and string utility functions accept values implementing `AsRef<str>`. This means you can pass `&str`, `String`, or a reference to a `String`.
-
-```rust
-use sltools::{to_u32, capitalize};
-
-fn main() {
-    let number = String::from("123");
-    let name = String::from("hello");
-
-    println!("{}", to_u32(&number).unwrap());
-    println!("{}", capitalize(&name));
-}
-```
-
-`to_bool` accepts the following values:
+`to_bool` accepts these values (case-insensitive):
 
 - True: `true`, `t`, `yes`, `y`, `1`
 - False: `false`, `f`, `no`, `n`, `0`
 
-The boolean conversion is case-insensitive.
-
 ### Typed input
 
-These functions repeatedly ask for input until a valid value is entered.
+These functions repeat input until a valid value is entered.
 
 | Function | Return type |
 |---|---|
-| `input_u32()` | `u32` |
-| `input_u32_msg(msg)` | `u32` |
-| `input_u64()` | `u64` |
-| `input_u64_msg(msg)` | `u64` |
-| `input_i32()` | `i32` |
-| `input_i32_msg(msg)` | `i32` |
-| `input_i64()` | `i64` |
-| `input_i64_msg(msg)` | `i64` |
-| `input_f32()` | `f32` |
-| `input_f32_msg(msg)` | `f32` |
-| `input_f64()` | `f64` |
-| `input_f64_msg(msg)` | `f64` |
-| `input_bool()` | `bool` |
-| `input_bool_msg(msg)` | `bool` |
+| `input_u32()` / `input_u32_msg(msg)` | `u32` |
+| `input_u64()` / `input_u64_msg(msg)` | `u64` |
+| `input_i32()` / `input_i32_msg(msg)` | `i32` |
+| `input_i64()` / `input_i64_msg(msg)` | `i64` |
+| `input_f32()` / `input_f32_msg(msg)` | `f32` |
+| `input_f64()` / `input_f64_msg(msg)` | `f64` |
+| `input_bool()` / `input_bool_msg(msg)` | `bool` |
+
+The `_msg` versions display the supplied prompt.
 
 Example:
 
@@ -138,12 +121,14 @@ fn main() {
 
 ### String utilities
 
+These functions accept both `String` and `&str`.
+
 | Function | Description |
 |---|---|
 | `capitalize(x)` | Converts the first character to uppercase. |
-| `count_words(x)` | Counts whitespace-separated words. |
-| `truncate(x, y)` | Returns the first `y` characters. |
-| `reverse_s(x)` | Reverses a string. |
+| `count_words(x)` | Counts whitespace-separated words (`usize`). |
+| `truncate(x, y)` | Returns the first `y` Unicode characters. |
+| `reverse_s(x)` | Reverses a string by Unicode characters. |
 | `rm_whitespace(x)` | Removes all whitespace characters. |
 
 Example:
@@ -152,11 +137,11 @@ Example:
 use sltools::{capitalize, count_words, truncate, reverse_s, rm_whitespace};
 
 fn main() {
-    println!("{}", capitalize("hello"));        // Hello
-    println!("{}", count_words("Hello world")); // 2
-    println!("{}", truncate("Hello world", 5)); // Hello
-    println!("{}", reverse_s("hello"));         // olleh
-    println!("{}", rm_whitespace("a b c"));     // abc
+    println!("{}", capitalize("hello"));
+    println!("{}", count_words("Hello world"));
+    println!("{}", truncate("Hello world", 5));
+    println!("{}", reverse_s("hello"));
+    println!("{}", rm_whitespace("a b c"));
 }
 ```
 
@@ -177,19 +162,19 @@ Example:
 use sltools::is_palindrome;
 
 fn main() {
-    println!("{}", is_palindrome("level", 0));       // true
-    println!("{}", is_palindrome("Level", 1));       // true
-    println!("{}", is_palindrome("nurses run", 2));  // true
-    println!("{}", is_palindrome("Nurses run", 3));  // true
+    println!("{}", is_palindrome("level", 0));
+    println!("{}", is_palindrome("Level", 1));
+    println!("{}", is_palindrome("nurses run", 2));
+    println!("{}", is_palindrome("Nurses run", 3));
 }
 ```
 
-Note: punctuation is not ignored.
+Punctuation is not ignored. Modes outside `0`–`3` print an error and return `false`.
 
 ## Requirements
 
 - Rust edition 2024
-- Rust toolchain supporting edition 2024
+- No external dependencies
 
 ## Repository
 

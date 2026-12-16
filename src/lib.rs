@@ -26,6 +26,14 @@ pub fn input_msg(msg: impl AsRef<str>) -> String {
 
 // CONVERSIONS
 
+pub fn to_u8(x: impl AsRef<str>) -> Result<u8, ParseIntError> {
+    x.as_ref().trim().parse::<u8>()
+}
+
+pub fn to_u16(x: impl AsRef<str>) -> Result<u16, ParseIntError> {
+    x.as_ref().trim().parse::<u16>()
+}
+
 pub fn to_u32(x: impl AsRef<str>) -> Result<u32, ParseIntError> {
     x.as_ref().trim().parse::<u32>()
 }
@@ -34,12 +42,28 @@ pub fn to_u64(x: impl AsRef<str>) -> Result<u64, ParseIntError> {
     x.as_ref().trim().parse::<u64>()
 }
 
+pub fn to_u128(x: impl AsRef<str>) -> Result<u128, ParseIntError> {
+    x.as_ref().trim().parse::<u128>()
+}
+
+pub fn to_i8(x: impl AsRef<str>) -> Result<i8, ParseIntError> {
+    x.as_ref().trim().parse::<i8>()
+}
+
+pub fn to_i16(x: impl AsRef<str>) -> Result<i16, ParseIntError> {
+    x.as_ref().trim().parse::<i16>()
+}
+
 pub fn to_i32(x: impl AsRef<str>) -> Result<i32, ParseIntError> {
     x.as_ref().trim().parse::<i32>()
 }
 
 pub fn to_i64(x: impl AsRef<str>) -> Result<i64, ParseIntError> {
     x.as_ref().trim().parse::<i64>()
+}
+
+pub fn to_i128(x: impl AsRef<str>) -> Result<i128, ParseIntError> {
+    x.as_ref().trim().parse::<i128>()
 }
 
 pub fn to_f32(x: impl AsRef<str>) -> Result<f32, ParseFloatError> {

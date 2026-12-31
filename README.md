@@ -2,7 +2,7 @@
 
 **A general-purpose Rust utility library.**
 
-`sltools` provides useful functions for input, output, type conversions, and string manipulation.
+`sltools` provides simple utilities for terminal input/output, type conversion, and string manipulation.
 
 ## Installation
 
@@ -13,17 +13,17 @@ Add this to your `Cargo.toml`:
 sltools = "0.2.1"
 ```
 
-Or install directly from GitHub:
+Or use the GitHub repository directly:
 
 ```toml
 [dependencies]
 sltools = { git = "https://github.com/jenicek2011/sltools.git" }
 ```
 
-## Usage
+## Quick start
 
 ```rust
-use sltools::{input_msg, input_f64_msg, clear};
+use sltools::{clear, input_msg, input_f64_msg};
 
 fn main() {
     clear();
@@ -36,62 +36,66 @@ fn main() {
 }
 ```
 
-## Functions
+## Type conversion
 
-### Input and output
+The `to(type, value)` function converts text into one of the supported types. It returns a `Result<Value, String>`, so conversion errors can be handled without panicking.
 
-| Function | Description |
-|---|---|
-| `print(x)` | Prints text without a newline. |
-| `input()` | Reads a line from the user. |
-| `input_msg(msg)` | Prints a prompt and reads a line. |
-| `pause()` | Waits for user input. |
-| `pause_msg(msg)` | Prints a message and waits for input. |
-| `clear()` | Clears the terminal screen. |
+| Type name | Value variant | Rust type |
+|---|---|---|
+| `"u32"` | `Value::U32(value)` | `u32` |
+| `"u64"` | `Value::U64(value)` | `u64` |
+| `"i32"` | `Value::I32(value)` | `i32` |
+| `"i64"` | `Value::I64(value)` | `i64` |
+| `"f32"` | `Value::F32(value)` | `f32` |
+| `"f64"` | `Value::F64(value)` | `f64` |
+| `"bool"` | `Value::Bool(value)` | `bool` |
 
-### Type conversions
-
-All conversion functions accept `impl AsRef<str>`, supporting both `String` and `&str`.
-
-| Function | Return type |
-|---|---|
-| `to_u8(x)` | `Result<u8, ParseIntError>` |
-| `to_u16(x)` | `Result<u16, ParseIntError>` |
-| `to_u32(x)` | `Result<u32, ParseIntError>` |
-| `to_u64(x)` | `Result<u64, ParseIntError>` |
-| `to_u128(x)` | `Result<u128, ParseIntError>` |
-| `to_i8(x)` | `Result<i8, ParseIntError>` |
-| `to_i16(x)` | `Result<i16, ParseIntError>` |
-| `to_i32(x)` | `Result<i32, ParseIntError>` |
-| `to_i64(x)` | `Result<i64, ParseIntError>` |
-| `to_i128(x)` | `Result<i128, ParseIntError>` |
-| `to_f32(x)` | `Result<f32, ParseFloatError>` |
-| `to_f64(x)` | `Result<f64, ParseFloatError>` |
-| `to_bool(x)` | `Result<bool, ()>` |
-
-Example:
+### Example
 
 ```rust
-use sltools::to_u32;
+use sltools::{to, Value};
 
 fn main() {
-    let number_text = String::from("123");
-
-    match to_u32(&number_text) {
-        Ok(value) => println!("{value}"),
-        Err(_) => println!("Invalid number"),
+    match to("u32", "23") {
+        Ok(Value::U32(number)) => println!("Number: {number}"),
+        Ok(_) => println!("Unexpected value type"),
+        Err(error) => println!("Conversion failed: {error}"),
     }
 }
 ```
 
-`to_bool` accepts these values (case-insensitive):
+The input value accepts both `String` and `&str`:
+
+```rust
+let text = String::from("42");
+let result = to("u32", text);
+```
+
+### Boolean conversion
+
+Boolean conversion is case-insensitive and accepts:
 
 - True: `true`, `t`, `yes`, `y`, `1`
 - False: `false`, `f`, `no`, `n`, `0`
 
-### Typed input
+Unknown type names and invalid values return an error.
 
-These functions repeat input until a valid value is entered.
+## Terminal input and output
+
+| Function | Description |
+|---|---|
+| `print(x)` | Prints text without adding a newline. |
+| `input()` | Reads a line and returns it as a `String`. |
+| `input_msg(msg)` | Prints a prompt, then reads a line. |
+| `pause()` | Waits for a line of input. |
+| `pause_msg(msg)` | Prints a message, then waits for input. |
+| `clear()` | Sends the terminal clear-screen escape sequence. |
+
+The input functions remove leading and trailing whitespace from the returned text.
+
+## Typed input
+
+Typed input functions keep asking until the entered value can be converted successfully.
 
 | Function | Return type |
 |---|---|
@@ -103,38 +107,36 @@ These functions repeat input until a valid value is entered.
 | `input_f64()` / `input_f64_msg(msg)` | `f64` |
 | `input_bool()` / `input_bool_msg(msg)` | `bool` |
 
-The `_msg` versions display the supplied prompt.
-
 Example:
 
 ```rust
-use sltools::{input_u32_msg, input_bool_msg};
+use sltools::{input_bool_msg, input_u32_msg};
 
 fn main() {
-    let age = input_u32_msg("Enter your age: ");
-    let answer = input_bool_msg("Continue? ");
+    let age = input_u32_msg("Enter a number: ");
+    let continue_program = input_bool_msg("Continue? ");
 
-    println!("Age: {age}");
-    println!("Continue: {answer}");
+    println!("Value: {age}");
+    println!("Continue: {continue_program}");
 }
 ```
 
-### String utilities
+## String utilities
 
-These functions accept both `String` and `&str`.
+These functions accept both `String` and `&str` through `impl AsRef<str>`.
 
 | Function | Description |
 |---|---|
 | `capitalize(x)` | Converts the first character to uppercase. |
-| `count_words(x)` | Counts whitespace-separated words (`usize`). |
-| `truncate(x, y)` | Returns the first `y` Unicode characters. |
+| `count_words(x)` | Counts whitespace-separated words and returns a `usize`. |
+| `truncate(x, y)` | Keeps the first `y` Unicode characters. |
 | `reverse_s(x)` | Reverses a string by Unicode characters. |
 | `rm_whitespace(x)` | Removes all whitespace characters. |
 
 Example:
 
 ```rust
-use sltools::{capitalize, count_words, truncate, reverse_s, rm_whitespace};
+use sltools::{capitalize, count_words, reverse_s, rm_whitespace, truncate};
 
 fn main() {
     println!("{}", capitalize("hello"));
@@ -145,9 +147,9 @@ fn main() {
 }
 ```
 
-### Palindrome
+## Palindrome
 
-`is_palindrome(x, mode)` checks whether a string is a palindrome.
+`is_palindrome(x, mode)` checks whether a string reads the same forwards and backwards.
 
 | Mode | Behavior |
 |---|---|
@@ -162,14 +164,14 @@ Example:
 use sltools::is_palindrome;
 
 fn main() {
-    println!("{}", is_palindrome("level", 0));
-    println!("{}", is_palindrome("Level", 1));
-    println!("{}", is_palindrome("nurses run", 2));
-    println!("{}", is_palindrome("Nurses run", 3));
+    println!("{}", is_palindrome("level", 0));       // true
+    println!("{}", is_palindrome("Level", 1));       // true
+    println!("{}", is_palindrome("nurses run", 2));  // true
+    println!("{}", is_palindrome("Nurses run", 3));  // true
 }
 ```
 
-Punctuation is not ignored. Modes outside `0`–`3` print an error and return `false`.
+Punctuation is not ignored. If the mode is outside `0`–`3`, the function prints an error and returns `false`.
 
 ## Requirements
 

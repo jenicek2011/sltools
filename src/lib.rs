@@ -1,5 +1,6 @@
+
 use std::io::{self, Write};
-use std::num::{ParseFloatError, ParseIntError};
+use std::str::FromStr;
 
 // PRINT
 
@@ -26,63 +27,55 @@ pub fn input_msg(msg: impl AsRef<str>) -> String {
 
 // CONVERSIONS
 
-pub fn to_u8(x: impl AsRef<str>) -> Result<u8, ParseIntError> {
-    x.as_ref().trim().parse::<u8>()
+pub enum Value {
+    U32(u32),
+    U64(u64),
+    I32(i32),
+    I64(i64),
+    F32(f32),
+    F64(f64),
+    Bool(bool),
 }
 
-pub fn to_u16(x: impl AsRef<str>) -> Result<u16, ParseIntError> {
-    x.as_ref().trim().parse::<u16>()
-}
+pub fn to(typ: &str, x: impl AsRef<str>) -> Result<Value, String> {
+    let x = x.as_ref().trim();
 
-pub fn to_u32(x: impl AsRef<str>) -> Result<u32, ParseIntError> {
-    x.as_ref().trim().parse::<u32>()
-}
+    match typ {
+        "u32" => x.parse::<u32>()
+            .map(Value::U32)
+            .map_err(|e| e.to_string()),
 
-pub fn to_u64(x: impl AsRef<str>) -> Result<u64, ParseIntError> {
-    x.as_ref().trim().parse::<u64>()
-}
+        "u64" => x.parse::<u64>()
+            .map(Value::U64)
+            .map_err(|e| e.to_string()),
 
-pub fn to_u128(x: impl AsRef<str>) -> Result<u128, ParseIntError> {
-    x.as_ref().trim().parse::<u128>()
-}
+        "i32" => x.parse::<i32>()
+            .map(Value::I32)
+            .map_err(|e| e.to_string()),
 
-pub fn to_i8(x: impl AsRef<str>) -> Result<i8, ParseIntError> {
-    x.as_ref().trim().parse::<i8>()
-}
+        "i64" => x.parse::<i64>()
+            .map(Value::I64)
+            .map_err(|e| e.to_string()),
 
-pub fn to_i16(x: impl AsRef<str>) -> Result<i16, ParseIntError> {
-    x.as_ref().trim().parse::<i16>()
-}
+        "f32" => x.parse::<f32>()
+            .map(Value::F32)
+            .map_err(|e| e.to_string()),
 
-pub fn to_i32(x: impl AsRef<str>) -> Result<i32, ParseIntError> {
-    x.as_ref().trim().parse::<i32>()
-}
+        "f64" => x.parse::<f64>()
+            .map(Value::F64)
+            .map_err(|e| e.to_string()),
 
-pub fn to_i64(x: impl AsRef<str>) -> Result<i64, ParseIntError> {
-    x.as_ref().trim().parse::<i64>()
-}
+        "bool" => match x.to_lowercase().as_str() {
+            "true" | "t" | "yes" | "y" | "1" => Ok(Value::Bool(true)),
+            "false" | "f" | "no" | "n" | "0" => Ok(Value::Bool(false)),
+            _ => Err("Invalid boolean".to_string()),
+        },
 
-pub fn to_i128(x: impl AsRef<str>) -> Result<i128, ParseIntError> {
-    x.as_ref().trim().parse::<i128>()
-}
-
-pub fn to_f32(x: impl AsRef<str>) -> Result<f32, ParseFloatError> {
-    x.as_ref().trim().parse::<f32>()
-}
-
-pub fn to_f64(x: impl AsRef<str>) -> Result<f64, ParseFloatError> {
-    x.as_ref().trim().parse::<f64>()
-}
-
-pub fn to_bool(x: impl AsRef<str>) -> Result<bool, ()> {
-    match x.as_ref().trim().to_lowercase().as_str() {
-        "true" | "t" | "yes" | "y" | "1" => Ok(true),
-        "false" | "f" | "no" | "n" | "0" => Ok(false),
-        _ => Err(()),
+        _ => Err(format!("Unknown type: {typ}")),
     }
 }
 
-// INPUT U32
+// TYPED INPUT
 
 pub fn input_u32() -> u32 {
     input_u32_msg("")
@@ -90,14 +83,12 @@ pub fn input_u32() -> u32 {
 
 pub fn input_u32_msg(msg: impl AsRef<str>) -> u32 {
     loop {
-        if let Ok(value) = to_u32(input_msg(msg.as_ref())) {
+        if let Ok(Value::U32(value)) = to("u32", input_msg(msg.as_ref())) {
             return value;
         }
         eprintln!("Invalid number. Try again.");
     }
 }
-
-// INPUT U64
 
 pub fn input_u64() -> u64 {
     input_u64_msg("")
@@ -105,14 +96,12 @@ pub fn input_u64() -> u64 {
 
 pub fn input_u64_msg(msg: impl AsRef<str>) -> u64 {
     loop {
-        if let Ok(value) = to_u64(input_msg(msg.as_ref())) {
+        if let Ok(Value::U64(value)) = to("u64", input_msg(msg.as_ref())) {
             return value;
         }
         eprintln!("Invalid number. Try again.");
     }
 }
-
-// INPUT I32
 
 pub fn input_i32() -> i32 {
     input_i32_msg("")
@@ -120,14 +109,12 @@ pub fn input_i32() -> i32 {
 
 pub fn input_i32_msg(msg: impl AsRef<str>) -> i32 {
     loop {
-        if let Ok(value) = to_i32(input_msg(msg.as_ref())) {
+        if let Ok(Value::I32(value)) = to("i32", input_msg(msg.as_ref())) {
             return value;
         }
         eprintln!("Invalid number. Try again.");
     }
 }
-
-// INPUT I64
 
 pub fn input_i64() -> i64 {
     input_i64_msg("")
@@ -135,14 +122,12 @@ pub fn input_i64() -> i64 {
 
 pub fn input_i64_msg(msg: impl AsRef<str>) -> i64 {
     loop {
-        if let Ok(value) = to_i64(input_msg(msg.as_ref())) {
+        if let Ok(Value::I64(value)) = to("i64", input_msg(msg.as_ref())) {
             return value;
         }
         eprintln!("Invalid number. Try again.");
     }
 }
-
-// INPUT F32
 
 pub fn input_f32() -> f32 {
     input_f32_msg("")
@@ -150,14 +135,12 @@ pub fn input_f32() -> f32 {
 
 pub fn input_f32_msg(msg: impl AsRef<str>) -> f32 {
     loop {
-        if let Ok(value) = to_f32(input_msg(msg.as_ref())) {
+        if let Ok(Value::F32(value)) = to("f32", input_msg(msg.as_ref())) {
             return value;
         }
         eprintln!("Invalid number. Try again.");
     }
 }
-
-// INPUT F64
 
 pub fn input_f64() -> f64 {
     input_f64_msg("")
@@ -165,14 +148,12 @@ pub fn input_f64() -> f64 {
 
 pub fn input_f64_msg(msg: impl AsRef<str>) -> f64 {
     loop {
-        if let Ok(value) = to_f64(input_msg(msg.as_ref())) {
+        if let Ok(Value::F64(value)) = to("f64", input_msg(msg.as_ref())) {
             return value;
         }
         eprintln!("Invalid number. Try again.");
     }
 }
-
-// INPUT BOOL
 
 pub fn input_bool() -> bool {
     input_bool_msg("")
@@ -180,10 +161,10 @@ pub fn input_bool() -> bool {
 
 pub fn input_bool_msg(msg: impl AsRef<str>) -> bool {
     loop {
-        if let Ok(value) = to_bool(input_msg(msg.as_ref())) {
+        if let Ok(Value::Bool(value)) = to("bool", input_msg(msg.as_ref())) {
             return value;
         }
-        eprintln!("Invalid boolean (enter true or false). Try again.");
+        eprintln!("Invalid boolean. Try again.");
     }
 }
 
@@ -238,18 +219,22 @@ pub fn is_palindrome(x: impl AsRef<str>, y: u8) -> bool {
 
     match y {
         0 => x == reverse_s(x),
+
         1 => {
             let x = x.to_lowercase();
             x == reverse_s(&x)
         }
+
         2 => {
             let x = rm_whitespace(x);
             x == reverse_s(&x)
         }
+
         3 => {
             let x = rm_whitespace(x.to_lowercase());
             x == reverse_s(&x)
         }
+
         _ => {
             eprintln!("Invalid mode. Choose 0-3.");
             false
